@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+div.mermaid {
+  margin-block: 2rem;
+  --mermaid-mainBkg: transparent;
+  --mermaid-nodeBorder: currentColor;
+  --mermaid-nodeTextColor: currentColor;
+  --mermaid-lineColor: currentColor;
+  --mermaid-dropShadow: none;
+}

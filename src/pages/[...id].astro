@@ -1,0 +1,68 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import { getCollection, render } from 'astro:content'
+import Base from '../layouts/Base.astro'
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages')
+  return pages.map(page => ({
+    params: { id: page.id === 'index' ? undefined : page.id },
+    props: { page }
+  }))
+}
+
+interface Props {
+  page: CollectionEntry<'pages'>
+}
+
+const { page } = Astro.props
+const { Content, headings } = await render(page)
+const pages = (await getCollection('pages')).sort((a, b) => a.id.localeCompare(b.id))
+const sections = pages.filter(entry => entry.data.type === 'list' && !entry.id.includes('/'))
+const children = (id: string) => pages.filter(entry => entry.id.slice(0, entry.id.lastIndexOf('/')) === id)
+const breadcrumbs = page.id === 'index' ? [] : pages
+  .filter(entry => entry.id === page.id || page.id.startsWith(`${entry.id}/`))
+  .map(entry => ({ title: entry.data.title, url: `/${entry.id}/` }))
+const { type, title, tagline } = page.data
+---
+
+<Base title={title} tagline={tagline} breadcrumbs={breadcrumbs} headings={type === 'page' ? headings : []}>
+  {type === 'home' ? (
+    <div class="space-y-8">
+      {sections.map(section => (
+        <section class="space-y-4">
+          <div class="flex flex-col md:flex-row items-baseline">
+            <h2 class="text-2xl font-bold">{section.data.title}</h2>
+            <a href={`/${section.id}/`} class="ml-0 md:ml-4 mt-2 md:mt-0 hover:underline">View all <span class="sr-only">{section.data.title} articles</span> &rarr;</a>
+          </div>
+          <ul class="overflow-hidden rounded-md border border-slate-200 dark:border-slate-700 divide-y divide-slate-200 dark:divide-slate-700">
+            {children(section.id).map(child => (
+              <li>
+                <a href={`/${child.id}/`} class="flex items-center justify-between p-4 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800">
+                  <div>
+                    <h3 class="font-semibold">{child.data.title}</h3>
+                    <p class="text-slate-500 text-sm">{child.data.tagline}</p>
+                  </div>
+                  <span>&rarr;</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  ) : type === 'list' ? (
+    <nav class="space-y-4">
+      <h2 class="font-semibold text-lg">In this section</h2>
+      <ul class="space-y-2">
+        {children(page.id).map(child => (
+          <li>
+            <a href={`/${child.id}/`} class="underline bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 p-2 overflow-hidden rounded-md inline-block">{child.data.title}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  ) : (
+    <article class="prose prose-slate dark:prose-invert"><Content /></article>
+  )}
+</Base>
