@@ -1,6 +1,8 @@
 ---
 import type { MarkdownHeading } from 'astro'
 import { siGithub } from 'simple-icons'
+import Icon from '../components/Icon.astro'
+import Navigation from '../components/Navigation.astro'
 import '../styles/global.css'
 
 interface Props {
@@ -8,12 +10,14 @@ interface Props {
   tagline: string
   breadcrumbs: { title: string; url: string }[]
   headings: MarkdownHeading[]
+  type: 'home' | 'list' | 'page'
 }
 
 const siteTitle = 'Serverless Architecture'
-const { title, tagline, breadcrumbs, headings } = Astro.props
-const pageTitle = Astro.url.pathname === '/' ? siteTitle : `${title} | ${siteTitle}`
+const { title, tagline, breadcrumbs, headings, type } = Astro.props
+const pageTitle = type === 'home' ? siteTitle : `${title} | ${siteTitle}`
 const articleHeadings = headings.filter(heading => heading.depth === 2)
+const github = 'https://github.com/jakemulley/serverlessarchitecture.dev'
 ---
 
 <!doctype html>
@@ -22,54 +26,94 @@ const articleHeadings = headings.filter(heading => heading.depth === 2)
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={tagline} />
+    <meta name="theme-color" content="#f9f8f3" />
     <title>{pageTitle}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
-  <body class="antialiased bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200">
-    <div class="flex flex-col min-h-screen max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 divide-y-2 divide-gray-200">
-      <header class="py-4 sm:py-6 lg:py-8">
-        <a href="/" class="text-xl font-semibold hover:underline">{siteTitle}</a>
-      </header>
-      <main class="grow py-8 divide-y divide-gray-200">
-        <header class="prose prose-slate dark:prose-invert pb-8">
-          {breadcrumbs.length > 0 && (
-            <nav class="not-prose mb-6 text-sm hidden md:block">
-              <ol class="flex space-x-3" itemscope itemtype="https://schema.org/BreadcrumbList">
-                {[{ title: siteTitle, url: '/' }, ...breadcrumbs].map((crumb, index) => (
-                  <li class={index === breadcrumbs.length ? 'text-slate-500' : "after:content-['/'] after:ml-3"} itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                    <a itemprop="item" href={crumb.url} class="hover:underline"><span itemprop="name">{crumb.title}</span></a>
-                    <meta itemprop="position" content={String(index + 1)} />
-                  </li>
-                ))}
-              </ol>
-            </nav>
-          )}
-          <h1>{title}</h1>
-          <p class="lead">{tagline}</p>
-          {articleHeadings.length > 0 && (
-            <aside class="text-sm">
-              <strong>In this article:</strong>
-              <nav class="prose-ol:pl-0 prose-li:list-none prose-li:pl-0">
-                <ol>
-                  {articleHeadings.map(heading => (
-                    <li><a href={`#${heading.slug}`}>{heading.text}</a></li>
-                  ))}
-                </ol>
-              </nav>
-            </aside>
-          )}
-        </header>
-        <div class="pt-8"><slot /></div>
-      </main>
-      <footer class="text-sm py-2 sm:py-4 flex items-center justify-between">
-        <p>&copy; 2022 <a href="https://jakemulley.com/" class="hover:underline">Jake Mulley</a></p>
-        <div class="flex items-center space-x-2">
-          <a href="https://github.com/jakemulley/serverlessarchitecture.dev" class="fill-slate-500 hover:fill-slate-300">
-            <div class="w-6 h-6" set:html={siGithub.svg} />
-            <span class="sr-only">GitHub</span>
-          </a>
+  <body class="bg-paper font-sans text-ink antialiased">
+    <a href="#main" class="sr-only z-50 rounded bg-forest px-5 py-3 text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4">Skip to content</a>
+
+    <aside class="fixed inset-y-0 left-0 z-20 hidden w-70 flex-col border-r border-line bg-binding px-6 pt-10 pb-7 lg:flex">
+      <a href="/" aria-label="Serverless Architecture home" class="flex items-center gap-3 px-2">
+        <span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-forest text-paper"><Icon name="book" class="size-6" /></span>
+        <span class="text-[16px] leading-[1.25] font-semibold tracking-[-0.04em]">Serverless<br />Architecture<span class="text-forest">.</span></span>
+      </a>
+      <div class="mt-13 mb-5 px-3 text-[10px] font-semibold tracking-[0.18em] text-muted uppercase">The guidebook</div>
+      <Navigation />
+      <div class="mt-auto border-t border-line pt-5">
+        <a href={github} class="group flex items-center gap-2 px-3 text-xs text-muted hover:text-forest">
+          <span class="size-4 fill-current" set:html={siGithub.svg} />
+          Open source on GitHub
+          <Icon name="external" class="ml-auto size-3.5" />
+        </a>
+      </div>
+    </aside>
+
+    <header class="border-b border-line bg-binding px-5 py-4 lg:hidden">
+      <div class="flex items-center justify-between gap-4">
+        <a href="/" class="flex items-center gap-2.5 text-sm font-semibold tracking-tight"><Icon name="book" class="size-6 text-forest" />{siteTitle}<span class="-ml-2 text-forest">.</span></a>
+        <a href={github} aria-label="View source on GitHub" class="p-2 text-muted hover:text-forest"><span class="block size-5 fill-current" set:html={siGithub.svg} /></a>
+      </div>
+      <details class="mobile-navigation mt-4 border-t border-line pt-3">
+        <summary class="flex cursor-pointer list-none items-center justify-between py-1 text-xs font-medium text-muted">Explore the guide <Icon name="menu" class="size-4" /></summary>
+        <div class="pt-6 pb-3"><Navigation /></div>
+      </details>
+    </header>
+
+    <div class="flex min-h-screen flex-col lg:ml-70">
+      <div class="mx-auto flex w-full max-w-285 grow flex-col px-6 sm:px-10 xl:px-16">
+        <div class="flex min-h-23 items-center justify-between gap-6 border-b border-line text-xs">
+          <nav aria-label="Breadcrumb" class="min-w-0">
+            <ol class="flex flex-wrap items-center gap-x-2 gap-y-2 text-muted" itemscope itemtype="https://schema.org/BreadcrumbList">
+              {[{ title: 'Guidebook', url: '/' }, ...breadcrumbs].map((crumb, index) => (
+                <li class="flex items-center gap-2" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                  {index > 0 && <Icon name="chevron" class="size-3 text-muted/60" />}
+                  <a itemprop="item" href={crumb.url} aria-current={index === breadcrumbs.length ? 'page' : undefined} class="hover:text-forest aria-[current=page]:text-ink"><span itemprop="name">{crumb.title}</span></a>
+                  <meta itemprop="position" content={String(index + 1)} />
+                </li>
+              ))}
+              {type === 'home' && <li class="flex items-center gap-2 text-ink"><span class="text-muted/50">/</span> Welcome</li>}
+            </ol>
+          </nav>
+          <a href={github} class="hidden shrink-0 items-center gap-1.5 text-muted hover:text-forest sm:flex">View on GitHub <Icon name="external" class="size-3.5" /></a>
         </div>
-      </footer>
+
+        <main id="main" class="grow pb-16" tabindex="-1">
+          {type === 'home' ? (
+            <header class="relative border-b border-line pt-13 pb-12 sm:pt-16 sm:pb-14">
+              <div class="mb-7 flex items-center gap-2.5 text-[10px] font-semibold tracking-[0.16em] text-forest uppercase"><span class="h-px w-7 bg-forest/60" />The serverless guidebook</div>
+              <h1 class="font-serif text-[clamp(2.5rem,6.3vw,5.5rem)] leading-[1.05] font-normal tracking-[-0.045em]"><span class="mb-3 block font-sans text-sm leading-normal font-normal tracking-normal text-muted">Welcome to</span>Serverless<br /><em class="font-normal text-forest">Architecture.</em></h1>
+              <p class="mt-7 max-w-108 text-[16px] leading-[1.8] text-muted sm:text-[17px]">{tagline}</p>
+              <a href="/getting-started/introduction/" class="mt-7 inline-flex items-center gap-7 rounded bg-forest px-5 py-3 text-[13px] font-medium text-white transition-colors hover:bg-forest-dark">Start reading <Icon name="arrow" class="size-4" /></a>
+              <span aria-hidden="true" class="absolute right-0 bottom-14 hidden font-serif text-[11rem] leading-none tracking-[-0.08em] text-forest/[0.09] xl:block">&#123; &#125;</span>
+            </header>
+          ) : (
+            <header class="max-w-190 border-b border-line pt-12 pb-9 sm:pt-15">
+              <p class="mb-5 text-[10px] font-semibold tracking-[0.16em] text-forest uppercase">{breadcrumbs[0]?.title || 'The guidebook'}</p>
+              <h1 class="max-w-175 font-serif text-[clamp(2.8rem,4.6vw,4.4rem)] leading-[1.05] font-normal tracking-[-0.025em]">{title}</h1>
+              <p class="mt-5 max-w-145 text-base leading-[1.8] text-muted">{tagline}</p>
+            </header>
+          )}
+
+          <div class:list={['pt-10', { 'xl:grid xl:grid-cols-[minmax(0,1fr)_175px] xl:gap-12': articleHeadings.length > 0 }]}>
+            {articleHeadings.length > 0 && (
+              <aside class="mb-9 self-start xl:sticky xl:top-10 xl:col-start-2 xl:row-start-1 xl:mb-0">
+                <p class="mb-4 text-[10px] font-semibold tracking-[0.14em] text-muted uppercase">On this page</p>
+                <nav aria-label="On this page" class="border-l border-line">
+                  {articleHeadings.map(heading => <a class="toc-link -ml-px block border-l border-transparent py-2 pl-4 text-xs leading-relaxed text-muted hover:border-forest hover:text-forest" href={`#${heading.slug}`}>{heading.text}</a>)}
+                </nav>
+              </aside>
+            )}
+            <div class="min-w-0 xl:col-start-1 xl:row-start-1"><slot /></div>
+          </div>
+        </main>
+
+        <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-line py-6 text-[11px] text-muted">
+          <p>A guide to serverless architecture.</p>
+          <p>&copy; 2022 <a href="https://jakemulley.com/" class="underline decoration-line underline-offset-4 hover:text-forest">Jake Mulley</a></p>
+        </footer>
+      </div>
     </div>
   </body>
 </html>
