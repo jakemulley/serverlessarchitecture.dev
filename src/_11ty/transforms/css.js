@@ -8,7 +8,7 @@ const plugins = [
 const postcss = require('postcss')(plugins)
 
 module.exports = async function (content) {
-  if (this.outputPath.endsWith('.css')) {
+  if ((this.page.outputPath || '').endsWith('.css')) {
     const { css } = await postcss.process(content, {
       from: undefined
     })
