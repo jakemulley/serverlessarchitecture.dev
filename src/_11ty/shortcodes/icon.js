@@ -1,4 +1,4 @@
-const simpleIcons = require('simple-icons/icons')
+const simpleIcons = require('simple-icons')
 
 module.exports = (icon, classes) => {
   const firstChar = icon.charAt(0).toUpperCase()
