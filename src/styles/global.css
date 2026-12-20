@@ -1,12 +1,5 @@
----
-permalink: "/css/style.css"
-eleventyExcludeFromCollections: true
-layout: null
----
-
-@import "tailwindcss" source("../");
+@import "tailwindcss";
 @plugin "@tailwindcss/typography";
-@source "../../eleventy.config.js";
 
 @theme {
   --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";

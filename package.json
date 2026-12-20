@@ -3,10 +3,11 @@
   "version": "0.0.1",
   "private": true,
   "description": "Guides and reference architectures for serverless",
-  "main": "index.js",
+  "type": "module",
   "scripts": {
-    "build": "ELEVENTY_ENV=production npx eleventy",
-    "serve": "ELEVENTY_ENV=development npx eleventy --serve"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
   },
   "repository": {
     "type": "git",
@@ -23,20 +24,13 @@
     "node": "26.x"
   },
   "devDependencies": {
-    "@11ty/eleventy": "3.1.8",
-    "@11ty/eleventy-navigation": "1.0.5",
-    "@11ty/eleventy-plugin-inclusive-language": "1.0.3",
-    "@tailwindcss/postcss": "4.3.5",
+    "@astrojs/mdx": "8.2.0",
+    "@astrojs/sitemap": "3.7.8",
     "@tailwindcss/typography": "0.5.20",
-    "eleventy-plugin-toc": "1.1.5",
-    "html-minifier-terser": "7.2.0",
-    "markdown-it": "15.1.1",
-    "markdown-it-anchor": "10.1.0",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "7.5.2",
     "nomnoml": "1.7.0",
-    "postcss": "8.5.35",
-    "pretty": "2.0.0",
     "simple-icons": "16.41.0",
-    "slugify": "1.6.9",
     "svgo": "4.1.0",
     "tailwindcss": "4.3.5"
   }

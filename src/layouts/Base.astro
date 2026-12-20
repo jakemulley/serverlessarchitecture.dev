@@ -1,0 +1,75 @@
+---
+import type { MarkdownHeading } from 'astro'
+import { siGithub } from 'simple-icons'
+import '../styles/global.css'
+
+interface Props {
+  title: string
+  tagline: string
+  breadcrumbs: { title: string; url: string }[]
+  headings: MarkdownHeading[]
+}
+
+const siteTitle = 'Serverless Architecture'
+const { title, tagline, breadcrumbs, headings } = Astro.props
+const pageTitle = Astro.url.pathname === '/' ? siteTitle : `${title} | ${siteTitle}`
+const articleHeadings = headings.filter(heading => heading.depth === 2)
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={tagline} />
+    <title>{pageTitle}</title>
+    <link rel="sitemap" href="/sitemap-index.xml" />
+  </head>
+  <body class="antialiased bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200">
+    <div class="flex flex-col min-h-screen max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 divide-y-2 divide-gray-200">
+      <header class="py-4 sm:py-6 lg:py-8">
+        <a href="/" class="text-xl font-semibold hover:underline">{siteTitle}</a>
+      </header>
+      <main class="grow py-8 divide-y divide-gray-200">
+        <header class="prose prose-slate dark:prose-invert pb-8">
+          {breadcrumbs.length > 0 && (
+            <nav class="not-prose mb-6 text-sm hidden md:block">
+              <ol class="flex space-x-3" itemscope itemtype="https://schema.org/BreadcrumbList">
+                {[{ title: siteTitle, url: '/' }, ...breadcrumbs].map((crumb, index) => (
+                  <li class={index === breadcrumbs.length ? 'text-slate-500' : "after:content-['/'] after:ml-3"} itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                    <a itemprop="item" href={crumb.url} class="hover:underline"><span itemprop="name">{crumb.title}</span></a>
+                    <meta itemprop="position" content={String(index + 1)} />
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+          <h1>{title}</h1>
+          <p class="lead">{tagline}</p>
+          {articleHeadings.length > 0 && (
+            <aside class="text-sm">
+              <strong>In this article:</strong>
+              <nav class="prose-ol:pl-0 prose-li:list-none prose-li:pl-0">
+                <ol>
+                  {articleHeadings.map(heading => (
+                    <li><a href={`#${heading.slug}`}>{heading.text}</a></li>
+                  ))}
+                </ol>
+              </nav>
+            </aside>
+          )}
+        </header>
+        <div class="pt-8"><slot /></div>
+      </main>
+      <footer class="text-sm py-2 sm:py-4 flex items-center justify-between">
+        <p>&copy; 2022 <a href="https://jakemulley.com/" class="hover:underline">Jake Mulley</a></p>
+        <div class="flex items-center space-x-2">
+          <a href="https://github.com/jakemulley/serverlessarchitecture.dev" class="fill-slate-500 hover:fill-slate-300">
+            <div class="w-6 h-6" set:html={siGithub.svg} />
+            <span class="sr-only">GitHub</span>
+          </a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

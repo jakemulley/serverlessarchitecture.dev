@@ -1,6 +1,10 @@
-const fs = require('fs').promises
-const nomnoml = require('nomnoml')
-const svgo = require('svgo')
+---
+import nomnoml from 'nomnoml'
+import { optimize } from 'svgo'
+
+interface Props {
+  source: string
+}
 
 const theme = `
 #arrowSize: 1
@@ -25,10 +29,8 @@ const theme = `
 #ranker: network-simplex
 `.trim()
 
-module.exports = async file => {
-  const pathToUml = `./src/${file}`
-  const umlContents = await fs.readFile(pathToUml, 'utf8')
-  const rawSvg = nomnoml.renderSvg(`${theme}\n${umlContents}`)
-  const svgOptimise = svgo.optimize(rawSvg)
-  return svgOptimise.data
-}
+const { source } = Astro.props
+const { data: svg } = optimize(nomnoml.renderSvg(`${theme}\n${source}`))
+---
+
+<p set:html={svg} />
