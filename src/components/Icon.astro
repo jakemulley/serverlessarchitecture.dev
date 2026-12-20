@@ -1,0 +1,19 @@
+---
+interface Props {
+  name: 'book' | 'arrow' | 'external' | 'layers' | 'home' | 'chevron' | 'menu'
+  class?: string
+}
+
+const { name, class: className = 'size-5' } = Astro.props
+const paths = {
+  book: 'M12 5.5C9 3.5 5 3.5 2.5 5v14c2.5-1.5 6.5-1.5 9.5.5 3-2 7-2 9.5-.5V5C19 3.5 15 3.5 12 5.5Zm0 0v14',
+  arrow: 'M4 12h16m-6-6 6 6-6 6',
+  external: 'M6 18 18 6M6 6h12v12',
+  layers: 'm12 3 10 6-10 6L2 9l10-6Zm-10 12 10 6 10-6M2 12l10 6 10-6',
+  home: 'm3 10 9-7 9 7v10H3V10Zm6 10v-7h6v7',
+  chevron: 'm9 5 7 7-7 7',
+  menu: 'M4 6h16M4 12h16M4 18h16'
+}
+---
+
+<svg class={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>
