@@ -6,13 +6,13 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Reference architecture for a simple serverless API.">
     <title>Simple API | Serverless Architecture</title>
-    <link rel="stylesheet" href="/css/style.css?v=1712702392934">
+    <link rel="stylesheet" href="/css/style.css?v=1797792010910">
   </head>
 
   <body class="antialiased bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200">
-    <div class="flex flex-col min-h-screen max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 divide-y-2">
+    <div class="flex flex-col min-h-screen max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 divide-y-2 divide-gray-200">
       <header class="py-4 sm:py-6 lg:py-8"><a href="/" class="text-xl font-semibold hover:underline">Serverless Architecture</a></header>
-      <main class="flex-grow py-8 divide-y">
+      <main class="grow py-8 divide-y divide-gray-200">
         <header class="prose prose-slate dark:prose-invert pb-8">
           <nav class="not-prose mb-6 text-sm hidden md:block">
             <ol class="flex space-x-3" itemscope itemtype="https://schema.org/BreadcrumbList">
@@ -41,7 +41,7 @@
         <div class="pt-8">
           <article class="prose prose-slate dark:prose-invert">
             <h2 id="generic" tabindex="-1">Generic</h2>
-            <p><svg xmlns="http://www.w3.org/2000/svg" width="216" height="199" baseProfile="full">
+            <p><svg xmlns="http://www.w3.org/2000/svg" width="216" height="199" baseProfile="full" viewBox="0 0 216 199">
                 <desc>#arrowSize: 1 #bendSize: 0.3 #direction: down #gutter: 5 #edgeMargin: 0 #gravity: 1 #edges: rounded #background: transparent #fill: transparent #fillArrows: false #font: system-ui, sans-serif #fontSize: 12 #leading: 1.25 #lineWidth: 3 #padding: 8 #spacing: 40 #stroke: currentColor #zoom: 1 #acyclicer: greedy #ranker: network-simplex [API Gateway] &lt;-&gt; [Function-as-a-Service] [Function-as-a-Service] &lt;-&gt; [Backend database]</desc>
                 <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" font-family="system-ui, sans-serif" font-size="16" font-weight="bold">
                   <path fill="transparent" stroke="none" d="M0 0h216v199H0z" />
@@ -51,19 +51,19 @@
                     <path fill="none" d="M108 121.7v26.633-.033" />
                     <path d="m102.7 141.7 5.3 6.6 5.3-6.6L108 155ZM113.3 128.3l-5.3-6.6-5.3 6.6L108 115Z" />
                     <g data-name="API Gateway">
-                      <path fill="transparent" d="M49.5 13h117v31h-117z" data-name="API Gateway" /><text x="50.5" y="13.5" stroke="none" data-name="API Gateway" font-weight="bold" text-anchor="middle" transform="translate(57.5 21)">API Gateway</text>
+                      <path fill="transparent" d="M49.5 13h117v31h-117z" data-name="API Gateway" /><text x="50.5" y="13.5" stroke="none" data-compartment="0" data-name="API Gateway" font-weight="bold" text-anchor="middle" transform="translate(57.5 21)">API Gateway</text>
                     </g>
                     <g data-name="Function-as-a-Service">
-                      <path fill="transparent" d="M13 84h190v31H13z" data-name="Function-as-a-Service" /><text x="87" y="13.5" stroke="none" data-name="Function-as-a-Service" font-weight="bold" text-anchor="middle" transform="translate(21 92)">Function-as-a-Service</text>
+                      <path fill="transparent" d="M13 84h190v31H13z" data-name="Function-as-a-Service" /><text x="87" y="13.5" stroke="none" data-compartment="0" data-name="Function-as-a-Service" font-weight="bold" text-anchor="middle" transform="translate(21 92)">Function-as-a-Service</text>
                     </g>
                     <g data-name="Backend database">
-                      <path fill="transparent" d="M26 155h164v31H26z" data-name="Backend database" /><text x="74" y="13.5" stroke="none" data-name="Backend database" font-weight="bold" text-anchor="middle" transform="translate(34 163)">Backend database</text>
+                      <path fill="transparent" d="M26 155h164v31H26z" data-name="Backend database" /><text x="74" y="13.5" stroke="none" data-compartment="0" data-name="Backend database" font-weight="bold" text-anchor="middle" transform="translate(34 163)">Backend database</text>
                     </g>
                   </g>
                 </g>
               </svg></p>
             <h2 id="aws" tabindex="-1">AWS</h2>
-            <p><svg xmlns="http://www.w3.org/2000/svg" width="212" height="199" baseProfile="full">
+            <p><svg xmlns="http://www.w3.org/2000/svg" width="212" height="199" baseProfile="full" viewBox="0 0 212 199">
                 <desc>#arrowSize: 1 #bendSize: 0.3 #direction: down #gutter: 5 #edgeMargin: 0 #gravity: 1 #edges: rounded #background: transparent #fill: transparent #fillArrows: false #font: system-ui, sans-serif #fontSize: 12 #leading: 1.25 #lineWidth: 3 #padding: 8 #spacing: 40 #stroke: currentColor #zoom: 1 #acyclicer: greedy #ranker: network-simplex [Amazon API Gateway] &lt;-&gt; [AWS Lambda] [AWS Lambda] &lt;-&gt; [Amazon DynamoDB]</desc>
                 <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" font-family="system-ui, sans-serif" font-size="16" font-weight="bold">
                   <path fill="transparent" stroke="none" d="M0 0h212v199H0z" />
@@ -73,13 +73,13 @@
                     <path fill="none" d="M106 121.7v26.633-.033" />
                     <path d="m100.7 141.7 5.3 6.6 5.3-6.6L106 155ZM111.3 128.3l-5.3-6.6-5.3 6.6L106 115Z" />
                     <g data-name="Amazon API Gateway">
-                      <path fill="transparent" d="M13 13h186v31H13z" data-name="Amazon API Gateway" /><text x="85" y="13.5" stroke="none" data-name="Amazon API Gateway" font-weight="bold" text-anchor="middle" transform="translate(21 21)">Amazon API Gateway</text>
+                      <path fill="transparent" d="M13 13h186v31H13z" data-name="Amazon API Gateway" /><text x="85" y="13.5" stroke="none" data-compartment="0" data-name="Amazon API Gateway" font-weight="bold" text-anchor="middle" transform="translate(21 21)">Amazon API Gateway</text>
                     </g>
                     <g data-name="AWS Lambda">
-                      <path fill="transparent" d="M44.5 84h123v31h-123z" data-name="AWS Lambda" /><text x="53.5" y="13.5" stroke="none" data-name="AWS Lambda" font-weight="bold" text-anchor="middle" transform="translate(52.5 92)">AWS Lambda</text>
+                      <path fill="transparent" d="M44.5 84h123v31h-123z" data-name="AWS Lambda" /><text x="53.5" y="13.5" stroke="none" data-compartment="0" data-name="AWS Lambda" font-weight="bold" text-anchor="middle" transform="translate(52.5 92)">AWS Lambda</text>
                     </g>
                     <g data-name="Amazon DynamoDB">
-                      <path fill="transparent" d="M19.5 155h173v31h-173z" data-name="Amazon DynamoDB" /><text x="78.5" y="13.5" stroke="none" data-name="Amazon DynamoDB" font-weight="bold" text-anchor="middle" transform="translate(27.5 163)">Amazon DynamoDB</text>
+                      <path fill="transparent" d="M19.5 155h173v31h-173z" data-name="Amazon DynamoDB" /><text x="78.5" y="13.5" stroke="none" data-compartment="0" data-name="Amazon DynamoDB" font-weight="bold" text-anchor="middle" transform="translate(27.5 163)">Amazon DynamoDB</text>
                     </g>
                   </g>
                 </g>
