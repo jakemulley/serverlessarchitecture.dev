@@ -2,7 +2,7 @@ const slugify = require('slugify')
 const markdownIt = require('markdown-it')
 const markdownItAnchor = require('markdown-it-anchor')
 
-module.exports = markdownIt({
+const markdown = markdownIt({
   html: true,
   linkify: true,
   typographer: true
@@ -13,3 +13,8 @@ module.exports = markdownIt({
     })
   }
 })
+
+// Preserve bare-domain links, which markdown-it 15 disables by default.
+markdown.linkify.set({ fuzzyLink: true })
+
+module.exports = markdown
