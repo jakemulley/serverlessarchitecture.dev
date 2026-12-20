@@ -34,7 +34,7 @@ const github = 'https://github.com/jakemulley/serverlessarchitecture.dev'
   <body class="bg-paper font-sans text-ink antialiased">
     <a href="#main" class="sr-only z-50 rounded bg-forest px-5 py-3 text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4">Skip to content</a>
 
-    <aside class="fixed inset-y-0 left-0 z-20 hidden w-70 flex-col border-r border-line bg-binding px-6 pt-10 pb-7 lg:flex">
+    <aside aria-label="Guidebook sidebar" class="fixed inset-y-0 left-0 z-20 hidden w-70 scroll-py-3 flex-col overflow-y-auto border-r border-line bg-binding px-6 pt-10 pb-7 lg:flex">
       <a href="/" aria-label="Serverless Architecture home" class="flex items-center gap-3 px-2">
         <span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-forest text-paper"><Icon name="book" class="size-6" /></span>
         <span class="text-[16px] leading-[1.25] font-semibold tracking-[-0.04em]">Serverless<br />Architecture<span class="text-forest">.</span></span>
@@ -76,7 +76,9 @@ const github = 'https://github.com/jakemulley/serverlessarchitecture.dev'
               {type === 'home' && <li class="flex items-center gap-2 text-ink"><span class="text-muted/50">/</span> Welcome</li>}
             </ol>
           </nav>
-          <a href={github} class="hidden shrink-0 items-center gap-1.5 text-muted hover:text-forest sm:flex">View on GitHub <Icon name="external" class="size-3.5" /></a>
+          <nav aria-label="Source code" class="hidden shrink-0 sm:block">
+            <a href={github} class="flex items-center gap-1.5 text-muted hover:text-forest">View on GitHub <Icon name="external" class="size-3.5" /></a>
+          </nav>
         </div>
 
         <main id="main" class="grow pb-16" tabindex="-1">
@@ -98,7 +100,7 @@ const github = 'https://github.com/jakemulley/serverlessarchitecture.dev'
 
           <div class:list={['pt-10', { 'xl:grid xl:grid-cols-[minmax(0,1fr)_175px] xl:gap-12': articleHeadings.length > 0 }]}>
             {articleHeadings.length > 0 && (
-              <aside class="mb-9 self-start xl:sticky xl:top-10 xl:col-start-2 xl:row-start-1 xl:mb-0">
+              <aside aria-label="Article contents" class="mb-9 self-start xl:sticky xl:top-10 xl:col-start-2 xl:row-start-1 xl:mb-0">
                 <p class="mb-4 text-[10px] font-semibold tracking-[0.14em] text-muted uppercase">On this page</p>
                 <nav aria-label="On this page" class="border-l border-line">
                   {articleHeadings.map(heading => <a class="toc-link -ml-px block border-l border-transparent py-2 pl-4 text-xs leading-relaxed text-muted hover:border-forest hover:text-forest" href={`#${heading.slug}`}>{heading.text}</a>)}

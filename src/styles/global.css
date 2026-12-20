@@ -7,7 +7,7 @@
   --color-paper: #f9f8f3;
   --color-binding: #f1f1e9;
   --color-ink: #29362e;
-  --color-muted: #697167;
+  --color-muted: #5f695d;
   --color-forest: #35634b;
   --color-forest-dark: #234b36;
   --color-sage: #e8ede2;
@@ -16,6 +16,7 @@
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 2.5rem; }
+  h1, h2, h3 { overflow-wrap: anywhere; }
   ::selection { background: #dce6ce; color: #234b36; }
   :focus-visible { outline: 2px solid var(--color-forest); outline-offset: 5px; }
   summary::-webkit-details-marker { display: none; }

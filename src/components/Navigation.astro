@@ -16,7 +16,7 @@ const path = Astro.url.pathname
   {sections.map((section, index) => (
     <div>
       <a href={`/${section.id}/`} aria-current={path === `/${section.id}/` ? 'page' : undefined} class="group mb-3 flex items-baseline gap-2 px-3 text-[10px] font-semibold tracking-[0.06em] text-muted uppercase hover:text-forest">
-        <span class="font-mono text-[10px] text-muted/75">{String(index + 1).padStart(2, '0')}</span>
+        <span class="font-mono text-[10px]">{String(index + 1).padStart(2, '0')}</span>
         {section.data.title.replace(' with serverless', '')}
       </a>
       {pages.filter(page => page.id.slice(0, page.id.lastIndexOf('/')) === section.id).map(page => (
