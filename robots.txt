@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://serverlessarchitecture.dev/sitemap.xml
+Sitemap: https://serverlessarchitecture.dev/sitemap-index.xml
