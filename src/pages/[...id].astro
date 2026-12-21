@@ -1,57 +1,102 @@
 ---
-import type { CollectionEntry } from 'astro:content'
-import { getCollection, render } from 'astro:content'
-import Base from '../layouts/Base.astro'
-import Icon from '../components/Icon.astro'
+import type { CollectionEntry } from 'astro:content';
+import { getCollection, render } from 'astro:content';
+
+import Icon from '../components/Icon.astro';
+import Base from '../layouts/Base.astro';
 
 export async function getStaticPaths() {
-  const pages = await getCollection('pages')
-  return pages.map(page => ({
+  const pages = await getCollection('pages');
+  return pages.map((page) => ({
     params: { id: page.id === 'index' ? undefined : page.id },
-    props: { page }
-  }))
+    props: { page },
+  }));
 }
 
 interface Props {
-  page: CollectionEntry<'pages'>
+  page: CollectionEntry<'pages'>;
 }
 
-const { page } = Astro.props
-const { Content, headings } = await render(page)
-const pages = (await getCollection('pages')).sort((a, b) => a.id.localeCompare(b.id))
-const sections = pages.filter(entry => entry.data.type === 'list' && !entry.id.includes('/'))
-const children = (id: string) => pages.filter(entry => entry.id.slice(0, entry.id.lastIndexOf('/')) === id)
-const articles = sections.flatMap(section => children(section.id))
-const articleIndex = articles.findIndex(article => article.id === page.id)
-const nextArticle = articles[articleIndex + 1]
-const previousArticle = articles[articleIndex - 1]
-const breadcrumbs = page.id === 'index' ? [] : pages
-  .filter(entry => entry.id === page.id || page.id.startsWith(`${entry.id}/`))
-  .map(entry => ({ title: entry.data.title, url: `/${entry.id}/` }))
-const { type, title, tagline } = page.data
+const { page } = Astro.props;
+const { Content, headings } = await render(page);
+const pages = (await getCollection('pages')).sort((a, b) =>
+  a.id.localeCompare(b.id),
+);
+const sections = pages.filter(
+  (entry) => entry.data.type === 'list' && !entry.id.includes('/'),
+);
+const children = (id: string) =>
+  pages.filter((entry) => entry.id.slice(0, entry.id.lastIndexOf('/')) === id);
+const articles = sections.flatMap((section) => children(section.id));
+const articleIndex = articles.findIndex((article) => article.id === page.id);
+const nextArticle = articles[articleIndex + 1];
+const previousArticle = articles[articleIndex - 1];
+const breadcrumbs =
+  page.id === 'index'
+    ? []
+    : pages
+        .filter(
+          (entry) => entry.id === page.id || page.id.startsWith(`${entry.id}/`),
+        )
+        .map((entry) => ({ title: entry.data.title, url: `/${entry.id}/` }));
+const { type, title, tagline } = page.data;
 ---
 
-<Base title={title} tagline={tagline} breadcrumbs={breadcrumbs} headings={type === 'page' ? headings : []} type={type}>
+<Base
+  title={title}
+  tagline={tagline}
+  breadcrumbs={breadcrumbs}
+  headings={type === 'page' ? headings : []}
+  type={type}
+>
   {type === 'home' ? (
     <section aria-labelledby="inside-the-guide">
       <div class="mb-6 flex items-center justify-between gap-4">
-        <h2 id="inside-the-guide" class="text-xs font-semibold tracking-[0.12em] uppercase">Inside the guide</h2>
-        <span class="font-mono text-[10px] text-muted">{String(sections.length).padStart(2, '0')} CHAPTERS</span>
+        <h2
+          id="inside-the-guide"
+          class="text-xs font-semibold tracking-[0.12em] uppercase"
+        >
+          Inside the guide
+        </h2>
+        <span class="font-mono text-[10px] text-muted">
+          {String(sections.length).padStart(2, '0')} CHAPTERS
+        </span>
       </div>
       <div class="grid gap-5 md:grid-cols-2">
         {sections.map((section, index) => (
           <section class="flex flex-col rounded-lg border border-line bg-white/30">
             <div class="grow p-6 pb-7 sm:p-7">
               <div class="mb-7 flex items-center justify-between">
-                <span class="flex size-10 items-center justify-center rounded-md border border-forest/10 bg-sage text-forest"><Icon name={index === 0 ? 'book' : 'layers'} class="size-5" /></span>
-                <span class="font-mono text-[11px] text-muted">CHAPTER {String(index + 1).padStart(2, '0')}</span>
+                <span class="flex size-10 items-center justify-center rounded-md border border-forest/10 bg-sage text-forest">
+                  <Icon name={index === 0 ? 'book' : 'layers'} class="size-5" />
+                </span>
+                <span class="font-mono text-[11px] text-muted">
+                  CHAPTER {String(index + 1).padStart(2, '0')}
+                </span>
               </div>
-              <h3 class="max-w-60 font-serif text-[29px] leading-[1.12] tracking-[-0.015em]"><a href={`/${section.id}/`} class="hover:text-forest">{section.data.title}</a></h3>
-              <p class="mt-3 text-[13px] leading-relaxed text-muted">{section.data.tagline}</p>
+              <h3 class="max-w-60 font-serif text-[29px] leading-[1.12] tracking-[-0.015em]">
+                <a href={`/${section.id}/`} class="hover:text-forest">
+                  {section.data.title}
+                </a>
+              </h3>
+              <p class="mt-3 text-[13px] leading-relaxed text-muted">
+                {section.data.tagline}
+              </p>
             </div>
             <ul class="mx-6 border-t border-line sm:mx-7">
-              {children(section.id).map(child => (
-                <li><a href={`/${child.id}/`} class="group -mx-3 flex min-h-17 items-center justify-between gap-3 rounded px-3 py-4 text-[12px] font-medium transition-colors hover:bg-sage hover:text-forest"><span>{child.data.title}</span><Icon name="arrow" class="size-4 shrink-0 text-forest transition-transform group-hover:translate-x-1" /></a></li>
+              {children(section.id).map((child) => (
+                <li>
+                  <a
+                    href={`/${child.id}/`}
+                    class="group -mx-3 flex min-h-17 items-center justify-between gap-3 rounded px-3 py-4 text-[12px] font-medium transition-colors hover:bg-sage hover:text-forest"
+                  >
+                    <span>{child.data.title}</span>
+                    <Icon
+                      name="arrow"
+                      class="size-4 shrink-0 text-forest transition-transform group-hover:translate-x-1"
+                    />
+                  </a>
+                </li>
               ))}
             </ul>
           </section>
@@ -60,23 +105,72 @@ const { type, title, tagline } = page.data
     </section>
   ) : type === 'list' ? (
     <section aria-labelledby="in-this-section">
-      <h2 id="in-this-section" class="mb-6 text-[10px] font-semibold tracking-[0.14em] text-muted uppercase">In this section</h2>
+      <h2
+        id="in-this-section"
+        class="mb-6 text-[10px] font-semibold tracking-[0.14em] text-muted uppercase"
+      >
+        In this section
+      </h2>
       <ol class="divide-y divide-line border-y border-line">
         {children(page.id).map((child, index) => (
-          <li><a href={`/${child.id}/`} class="group flex items-center gap-5 py-7 transition-colors hover:bg-sage/50">
-            <span class="self-start pt-2 font-mono text-xs text-muted">{String(index + 1).padStart(2, '0')}</span>
-            <div class="grow"><h3 class="font-serif text-3xl group-hover:text-forest">{child.data.title}</h3><p class="mt-2 max-w-130 text-sm leading-relaxed text-muted">{child.data.tagline}</p></div>
-            <Icon name="arrow" class="mr-3 size-5 shrink-0 text-forest transition-transform group-hover:translate-x-1" />
-          </a></li>
+          <li>
+            <a
+              href={`/${child.id}/`}
+              class="group flex items-center gap-5 py-7 transition-colors hover:bg-sage/50"
+            >
+              <span class="self-start pt-2 font-mono text-xs text-muted">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <div class="grow">
+                <h3 class="font-serif text-3xl group-hover:text-forest">
+                  {child.data.title}
+                </h3>
+                <p class="mt-2 max-w-130 text-sm leading-relaxed text-muted">
+                  {child.data.tagline}
+                </p>
+              </div>
+              <Icon
+                name="arrow"
+                class="mr-3 size-5 shrink-0 text-forest transition-transform group-hover:translate-x-1"
+              />
+            </a>
+          </li>
         ))}
       </ol>
     </section>
   ) : (
     <>
-      <article class="reading-prose"><Content /></article>
-      <nav aria-label="Continue reading" class="mt-14 flex flex-wrap justify-between gap-6 border-t border-line pt-7 text-sm">
-        {previousArticle && <a href={`/${previousArticle.id}/`} class="group max-w-[46%]"><span class="mb-2 block text-[10px] tracking-widest text-muted uppercase">Previous article</span><span class="text-forest group-hover:underline">{previousArticle.data.title}</span></a>}
-        {nextArticle && <a href={`/${nextArticle.id}/`} class="group ml-auto max-w-[46%] text-right"><span class="mb-2 block text-[10px] tracking-widest text-muted uppercase">Next article</span><span class="flex items-center justify-end gap-3 text-forest group-hover:underline">{nextArticle.data.title}<Icon name="arrow" class="size-4 shrink-0" /></span></a>}
+      <article class="reading-prose">
+        <Content />
+      </article>
+      <nav
+        aria-label="Continue reading"
+        class="mt-14 flex flex-wrap justify-between gap-6 border-t border-line pt-7 text-sm"
+      >
+        {previousArticle && (
+          <a href={`/${previousArticle.id}/`} class="group max-w-[46%]">
+            <span class="mb-2 block text-[10px] tracking-widest text-muted uppercase">
+              Previous article
+            </span>
+            <span class="text-forest group-hover:underline">
+              {previousArticle.data.title}
+            </span>
+          </a>
+        )}
+        {nextArticle && (
+          <a
+            href={`/${nextArticle.id}/`}
+            class="group ml-auto max-w-[46%] text-right"
+          >
+            <span class="mb-2 block text-[10px] tracking-widest text-muted uppercase">
+              Next article
+            </span>
+            <span class="flex items-center justify-end gap-3 text-forest group-hover:underline">
+              {nextArticle.data.title}
+              <Icon name="arrow" class="size-4 shrink-0" />
+            </span>
+          </a>
+        )}
       </nav>
     </>
   )}
