@@ -1,29 +1,60 @@
 ---
-import { getCollection } from 'astro:content'
-import Icon from './Icon.astro'
+import { getCollection } from 'astro:content';
 
-const pages = (await getCollection('pages')).sort((a, b) => a.id.localeCompare(b.id))
-const sections = pages.filter(page => page.data.type === 'list' && !page.id.includes('/'))
-const path = Astro.url.pathname
+import Icon from './Icon.astro';
+
+const pages = (await getCollection('pages')).sort((a, b) =>
+  a.id.localeCompare(b.id),
+);
+const sections = pages.filter(
+  (page) => page.data.type === 'list' && !page.id.includes('/'),
+);
+const path = Astro.url.pathname;
 ---
 
 <nav aria-label="Guidebook" class="space-y-8">
-  <a href="/" aria-current={path === '/' ? 'page' : undefined} class:list={['nav-link flex items-center gap-3', { 'is-current': path === '/' }]}>
+  <a
+    href="/"
+    aria-current={path === '/' ? 'page' : undefined}
+    class:list={[
+      'nav-link flex items-center gap-3',
+      { 'is-current': path === '/' },
+    ]}
+  >
     <Icon name="home" class="size-4" />
     <span>Welcome</span>
     {path === '/' && <span class="ml-auto size-1.5 rounded-full bg-forest" />}
   </a>
   {sections.map((section, index) => (
     <div>
-      <a href={`/${section.id}/`} aria-current={path === `/${section.id}/` ? 'page' : undefined} class="group mb-3 flex items-baseline gap-2 px-3 text-[10px] font-semibold tracking-[0.06em] text-muted uppercase hover:text-forest">
-        <span class="font-mono text-[10px]">{String(index + 1).padStart(2, '0')}</span>
+      <a
+        href={`/${section.id}/`}
+        aria-current={path === `/${section.id}/` ? 'page' : undefined}
+        class="group mb-3 flex items-baseline gap-2 px-3 text-[10px] font-semibold tracking-[0.06em] text-muted uppercase hover:text-forest"
+      >
+        <span class="font-mono text-[10px]">
+          {String(index + 1).padStart(2, '0')}
+        </span>
         {section.data.title.replace(' with serverless', '')}
       </a>
-      {pages.filter(page => page.id.slice(0, page.id.lastIndexOf('/')) === section.id).map(page => (
-        <a href={`/${page.id}/`} aria-current={path === `/${page.id}/` ? 'page' : undefined} class:list={['nav-link ml-3 block border-l pl-5', path === `/${page.id}/` ? 'is-current border-forest!' : 'border-line']}>
-          {page.data.title}
-        </a>
-      ))}
+      {pages
+        .filter(
+          (page) => page.id.slice(0, page.id.lastIndexOf('/')) === section.id,
+        )
+        .map((page) => (
+          <a
+            href={`/${page.id}/`}
+            aria-current={path === `/${page.id}/` ? 'page' : undefined}
+            class:list={[
+              'nav-link ml-3 block border-l pl-5',
+              path === `/${page.id}/`
+                ? 'is-current border-forest!'
+                : 'border-line',
+            ]}
+          >
+            {page.data.title}
+          </a>
+        ))}
     </div>
   ))}
 </nav>

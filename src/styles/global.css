@@ -1,9 +1,11 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans:
+    ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-serif: Georgia, 'Times New Roman', serif;
   --color-paper: #f9f8f3;
   --color-binding: #f1f1e9;
   --color-ink: #29362e;
@@ -15,18 +17,35 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 2.5rem; }
-  h1, h2, h3 { overflow-wrap: anywhere; }
-  ::selection { background: #dce6ce; color: #234b36; }
-  :focus-visible { outline: 2px solid var(--color-forest); outline-offset: 5px; }
-  summary::-webkit-details-marker { display: none; }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 2.5rem;
+  }
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: anywhere;
+  }
+  ::selection {
+    background: #dce6ce;
+    color: #234b36;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 5px;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
 }
 
 @layer components {
   .nav-link {
     @apply rounded-r py-2.5 pr-3 pl-3 text-[13px] leading-relaxed text-muted transition-colors hover:bg-sage hover:text-forest;
   }
-  .nav-link.is-current { @apply bg-sage font-medium text-forest; }
+  .nav-link.is-current {
+    @apply bg-sage font-medium text-forest;
+  }
 
   .reading-prose {
     @apply prose max-w-[40rem] text-base leading-[1.85] sm:text-[17px];
@@ -48,7 +67,9 @@
   .reading-prose :where(h2):not(:where(.not-prose, .not-prose *)) {
     @apply mt-14 mb-6 font-serif text-[2.25rem] leading-tight font-normal tracking-[-0.02em];
   }
-  .reading-prose > h2:first-child { @apply mt-0; }
+  .reading-prose > h2:first-child {
+    @apply mt-0;
+  }
   .reading-prose :where(h3):not(:where(.not-prose, .not-prose *)) {
     @apply mt-9 mb-3 text-lg font-semibold tracking-[-0.02em];
   }
@@ -56,8 +77,12 @@
     @apply font-normal decoration-forest/35 underline-offset-4 hover:decoration-forest;
     overflow-wrap: anywhere;
   }
-  .reading-prose :where(pre):not(:where(.not-prose, .not-prose *)) { @apply border border-line rounded-md; }
-  .reading-prose :where(blockquote):not(:where(.not-prose, .not-prose *)) { @apply bg-sage/50 py-1 pr-5; }
+  .reading-prose :where(pre):not(:where(.not-prose, .not-prose *)) {
+    @apply rounded-md border border-line;
+  }
+  .reading-prose :where(blockquote):not(:where(.not-prose, .not-prose *)) {
+    @apply bg-sage/50 py-1 pr-5;
+  }
 }
 
 div.mermaid {
@@ -70,9 +95,17 @@ div.mermaid {
   --mermaid-dropShadow: none;
 }
 
-div.mermaid svg { margin-inline: auto; }
+div.mermaid svg {
+  margin-inline: auto;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: 0s !important; }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+  }
 }
